@@ -64,4 +64,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
+Without the licensed data folder, about 500 tests run on synthetic data and 34 tests that check the
+real data files, their pinned hashes or the holdout locks are skipped (see `tests/conftest.py`).
+
 Each method's README lists its own commands. Backtests and paper trading only; no live trading.
