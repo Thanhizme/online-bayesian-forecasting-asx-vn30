@@ -1,0 +1,9 @@
+strategy,breakeven_bps_side
+VolTarget,
+JM-CV,45.19977499379109
+JM-fix,
+JM-vol,
+BOCPD-hyst,47.40401019595032
+BOCPD-half,13.489406394332024
+HMM2,
+ConstExposure,

@@ -1,0 +1,60 @@
+{
+  "frozen_tag": "pre-holdout-vn-c",
+  "not_before": "2026-12-20",
+  "holdout_start": "2024-01-01",
+  "tol": 1e-12,
+  "seeds": {
+    "bootstrap": 20261125
+  },
+  "holdout_end": "2026-11-20",
+  "primary_source": "consolidated",
+  "sigma_star_A": 0.011551184542165865,
+  "sigma_star_vnc": 0.011551184542165865,
+  "data_sha256": {
+    "data/raw/vietnam/VN30INDEX.csv": "ab49e749c18ae2e0e7f652f001ae49e0fcdbcc9c5b422b42a1037559f24c34bb",
+    "data/raw/vietnam/VN30_vci.csv": "0e32a7e8fd880ed7dffd7c5c27e5782e7c6c59190e879bb65c60f7ff4b608103",
+    "data/raw/vietnam/VN30_dnse.csv": "9f0dd5d8e7fbea29856dd3520fa8a2024dd320ff5417a6429acf67cb3cf604d2",
+    "data/raw/vietnam/VNINDEX_dnse.csv": "2c5925f3e0b67959884b4ba3e3b907e260c0e71d8d046f0690005392db8e6616",
+    "data/vn_c_dev/vn30_to_2023.csv": "69c631edb5b169b5ba85e97a029d1ea8b940975dd418eebdb0dbbd9644306e8a",
+    "data/frozen_vn_a/vn_a_forecasts_dev_daily.csv": "0f9fef8656d3dd8a65e431ea1b3dabcfddb263795301c7692112d20f21a8185e",
+    "vietnam/method2_bocpd_vs_jump/results/forecasts_daily.csv": "f789468e81290c6abbb43430c5f07ec11ddea70c1a857b3c626152dd706284c7",
+    "vietnam/method2_bocpd_vs_jump/results/signals_daily.csv": "f9618d9db77a56dde648334f8ac326ada01c66e653d6f5aeef83c0fe10d5a18d",
+    "vietnam/method2_bocpd_vs_jump/results/diagnostics.json": "5ea2ef1b96937bc40c308bf98b0bb648253f95a5b5eb874f2790833552be3d56"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "pandas": "3.0.1",
+    "arch": "8.0.0",
+    "numba": "0.64.0"
+  },
+  "etf": {
+    "file": "data/raw/LSEG/E1VFVN30.HM.xlsx",
+    "sha256": "810eea2ffbe610dcb7eaf0059dd6b646b541e758c51db449876b14e3dff64bfa",
+    "anomaly_abs_logret": 0.07,
+    "close_column": "Close"
+  },
+  "T_holdout": 716,
+  "rho": {
+    "SW-C_vs_VT-A(R3)": 0.5405066897065126,
+    "BOCPD-hyst_vs_JM-CV": 0.37523308123644555
+  },
+  "rho_info": {
+    "n_common_days": 1746,
+    "n_vnc": 1746,
+    "n_vna": 1746,
+    "first": "2017-01-03",
+    "last": "2023-12-27",
+    "cost_bps_side": 27.5
+  },
+  "mde": {
+    "SW-C_vs_VT-A(R3)": 1.5924154584793548,
+    "BOCPD-hyst_vs_JM-CV": 1.8568456358187562
+  },
+  "mde_formula": "(1.96 + 0.84) * sqrt(252) * sqrt(2 (1 - rho) / T); i.i.d. approximation, Sharpe set to 0",
+  "reassignments": {
+    "run.LAST_OUTCOME": "holdout_end + 1 day (2026-11-21)",
+    "economic.ECON_START": "2024-01-01 (only while the economics are computed)"
+  }
+}

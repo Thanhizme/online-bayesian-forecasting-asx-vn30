@@ -1,0 +1,54 @@
+{
+  "n_obs": 2974,
+  "first_dec_idx": 727,
+  "econ_idx": 1226,
+  "ref_start_idx": 230,
+  "sigma_star": 0.011551184542165865,
+  "n_scored": 2245,
+  "garch_failed_refits": 0,
+  "hmm_fits": 118,
+  "jm_fix_fits_single_state": 0,
+  "jm_fix_fits_total": 19,
+  "jm_cv_lambda_counts": {
+    "5.0": 16,
+    "15.0": 17,
+    "35.0": 24,
+    "70.0": 18,
+    "150.0": 9
+  },
+  "grid600_vs_300_signal_agreement": 1.0,
+  "signal_stats": {
+    "BOCPD-hyst": {
+      "cash_share": 0.5555555555555556,
+      "switches_yr": 2.45360824742268
+    },
+    "BOCPD-half": {
+      "cash_share": 0.5578465063001146,
+      "switches_yr": 8.515463917525773
+    },
+    "JM-CV": {
+      "cash_share": 0.6844215349369989,
+      "switches_yr": 1.7319587628865978
+    },
+    "JM-fix": {
+      "cash_share": 0.6689576174112256,
+      "switches_yr": 1.443298969072165
+    },
+    "JM-vol": {
+      "cash_share": 0.6804123711340206,
+      "switches_yr": 1.443298969072165
+    },
+    "HMM2": {
+      "cash_share": 0.27605956471935855,
+      "switches_yr": 6.639175257731958
+    },
+    "BOCPD-hyst H=1/125": {
+      "cash_share": 0.5950744558991982,
+      "switches_yr": 3.0309278350515463
+    },
+    "BOCPD-hyst H=1/500": {
+      "cash_share": 0.5475372279495991,
+      "switches_yr": 2.45360824742268
+    }
+  }
+}

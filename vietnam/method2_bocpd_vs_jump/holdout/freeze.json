@@ -1,0 +1,8 @@
+{
+  "tag": "pre-holdout-vn-c",
+  "tag_commit": "af2eda82a22e72cbf1ea6d2e5e6b6d9eb1b73c72",
+  "design_sha256": "2328b3a9fbeba5bad28b2758adee7eb446b749dbb26ee9d88f054a86f50010a8",
+  "holdout_plan_md_sha256": "42b0e96751b970bf090de4ef6e8e463cdfd529b643b31425a5866471a8eabe68",
+  "holdout_plan_json_sha256": "d756bb944f9de19b0934c1c8052ab87ad7a78697ae500de1114d8a52bbc3d58c",
+  "time_utc": "2026-11-30T08:23:06+00:00"
+}

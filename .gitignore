@@ -1,0 +1,25 @@
+# Price data: never commit (data licences; can always be re-downloaded)
+data/
+
+# Large / regenerable outputs (per-day forecasts). Summary tables in results/ are fine.
+**/results/*_daily.csv
+**/results/**/*_daily.csv
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Lit-review PDFs (copyrighted; notes and lists are committed)
+lit-review/papers/
+
+# local secrets (API keys)
+.env

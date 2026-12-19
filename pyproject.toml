@@ -1,0 +1,23 @@
+[project]
+name = "trading-system-pthanh"
+version = "0.1.0"
+description = "Online Bayesian volatility forecasting with stabilized forgetting (research project)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "arch==8.0.0",      # pinned: v9 changed SPA/HAC defaults (see lit-review/resources/REPOS.md)
+    "yfinance>=0.2.40",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["core*", "australia*", "vietnam*"]

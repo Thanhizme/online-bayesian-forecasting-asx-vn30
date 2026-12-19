@@ -1,0 +1,11 @@
+kind,lambda,n_months,sharpe,ann_return,cash_share,switches_yr
+CV chosen (months),5.0,16.0,,,,
+CV chosen (months),15.0,17.0,,,,
+CV chosen (months),35.0,24.0,,,,
+CV chosen (months),70.0,18.0,,,,
+CV chosen (months),150.0,9.0,,,,
+"fixed-lambda path, EX POST (hindsight, not a usable rule)",5.0,,1.0523202060159669,0.10475665089567321,0.6872852233676976,1.7319587628865978
+"fixed-lambda path, EX POST (hindsight, not a usable rule)",15.0,,0.9115746960444919,0.09600295938058134,0.6941580756013745,2.3092783505154637
+"fixed-lambda path, EX POST (hindsight, not a usable rule)",35.0,,0.7995440126464158,0.08843882801108993,0.7044673539518901,1.443298969072165
+"fixed-lambda path, EX POST (hindsight, not a usable rule)",70.0,,0.6618037257505145,0.07776922513281903,0.6534936998854525,1.1546391752577319
+"fixed-lambda path, EX POST (hindsight, not a usable rule)",150.0,,0.24070864018606916,0.022346029331594908,0.7027491408934707,0.8659793814432989

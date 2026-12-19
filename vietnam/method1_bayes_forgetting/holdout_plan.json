@@ -1,0 +1,25 @@
+{
+  "frozen_tag": "pre-holdout-vn-a",
+  "not_before": "2026-12-20",
+  "holdout_start": "2024-01-01",
+  "holdout_end": "2026-11-20",
+  "primary_source": "consolidated",
+  "sigma_star": 0.011551184542165865,
+  "data_sha256": {
+    "data/raw/vietnam/VN30INDEX.csv": "ab49e749c18ae2e0e7f652f001ae49e0fcdbcc9c5b422b42a1037559f24c34bb",
+    "data/raw/vietnam/VN30_vci.csv": "0e32a7e8fd880ed7dffd7c5c27e5782e7c6c59190e879bb65c60f7ff4b608103",
+    "data/raw/vietnam/VN30_dnse.csv": "9f0dd5d8e7fbea29856dd3520fa8a2024dd320ff5417a6429acf67cb3cf604d2",
+    "data/raw/vietnam/VNINDEX_dnse.csv": "2c5925f3e0b67959884b4ba3e3b907e260c0e71d8d046f0690005392db8e6616",
+    "data/raw/GSPC.csv": "0d055c082ce72779a0bb4f920e050385132ebfc389093521a31ba02e1a1407a2",
+    "vietnam/method1_bayes_forgetting/results/vn_a_forecasts_dev_daily.csv": "0f9fef8656d3dd8a65e431ea1b3dabcfddb263795301c7692112d20f21a8185e",
+    "vietnam/method1_bayes_forgetting/results/vn_a_forecasts_dev_vci_daily.csv": "e68a4bd82b6e0e6dfb3c9183e434e8297bb3e5d8b5836acef9ae4169ae6ae804",
+    "vietnam/method1_bayes_forgetting/results/vn_a_forecasts_dev_cafef_daily.csv": "86918f423fe46ab9107231bc18807354228cba985d8e7e7cdeaf9b66449cf247"
+  },
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "pandas": "3.0.1",
+    "arch": "8.0.0"
+  }
+}
