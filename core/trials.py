@@ -1,4 +1,4 @@
-"""Append-only trial log (CLAUDE.md: record every strategy trial to limit overfitting).
+"""Append-only trial log (project rule: record every strategy trial to limit overfitting).
 
 Each method folder keeps its own `trials.jsonl`. Every run of the method's
 run.py appends one JSON line with its configuration, the data range, the split

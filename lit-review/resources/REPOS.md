@@ -4,7 +4,7 @@ Ngày truy cập chung: **18/11/2026** (trừ khi ghi khác). Bối cảnh: `PRO
 
 **Cách kiểm tra.**
 - Metadata lấy trực tiếp từ GitHub REST API (`/repos`, `/commits?per_page=1`, `/issues`) và PyPI JSON (`pypi.org/pypi/<pkg>/json`).
-- Một số repo được `git clone --depth 1` vào scratchpad để **đọc mã** (không cài, không chạy): `particles`, `blackjax`, `dynamax`, `pybats`, `pydlm`, `filterpy`, `arch`, `scoringrules`, `bayesian_changepoint_detection`, `DSM-bocd`, `jump-models`, `pypbo`, `vnstock`.
+- Một số repo được `git clone --depth 1` vào thư mục tạm để **đọc mã** (không cài, không chạy): `particles`, `blackjax`, `dynamax`, `pybats`, `pydlm`, `filterpy`, `arch`, `scoringrules`, `bayesian_changepoint_detection`, `DSM-bocd`, `jump-models`, `pypbo`, `vnstock`.
 - Số dòng trích dẫn ứng với commit HEAD ngày 18/11/2026; chúng có thể lệch khi repo cập nhật.
 - "Commit gần nhất" là commit trên nhánh mặc định. `pushed_at` có thể mới hơn do bot. "Issue mở" là `open_issues_count` của GitHub, đã gộp cả PR.
 - Những gì chưa xác minh được ghi rõ là **[chưa xác minh]**.

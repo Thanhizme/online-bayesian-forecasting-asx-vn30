@@ -1,6 +1,6 @@
 # Tổng hợp: Bayes online / SMC / Changepoint cho phát hiện regime trên dữ liệu ngày (VN & Úc)
 
-Phạm vi: phần lý thuyết và phương pháp cho hướng đề tài "mô hình Bayes cập nhật online để phát hiện regime / ước lượng tham số thay đổi theo thời gian", dữ liệu **ngày**, VN-Index/VN30 và ASX200/cổ phiếu lớn. Nhóm paper của Wand (Menictas, Oates & Wand 2025...) do agent khác phụ trách — ở đây chỉ nêu điểm nối.
+Phạm vi: phần lý thuyết và phương pháp cho hướng đề tài "mô hình Bayes cập nhật online để phát hiện regime / ước lượng tham số thay đổi theo thời gian", dữ liệu **ngày**, VN-Index/VN30 và ASX200/cổ phiếu lớn. Nhóm paper của Wand (Menictas, Oates & Wand 2025...) được tổng hợp riêng ở `wand_synthesis.md` — ở đây chỉ nêu điểm nối.
 
 - Notes chi tiết (mỗi tài liệu một file): `lit-review/notes/online_bayes/`
 - PDF đã tải (23 file): `lit-review/papers/online_bayes/`
@@ -60,7 +60,7 @@ Bayes online cho dữ liệu không dừng
 └── E. Xấp xỉ biến phân / generalised Bayes online
     ├── E1. Streaming VB (Broderick et al. 2013) — giả định dừng, không quên
     ├── E2. BONE (Duran-Martin et al. 2025) — run length + prior reset/OU, mô hình đo bất kỳ (kể cả neural net)
-    └── E3. Online semiparametric regression via SMC (Menictas, Oates & Wand 2025 — agent khác)
+    └── E3. Online semiparametric regression via SMC (Menictas, Oates & Wand 2025 — xem `wand_synthesis.md`)
 ```
 
 ### Bảng so sánh
@@ -164,7 +164,7 @@ Ký hiệu: T = số quan sát (~2.500–6.000), N = số particle, K = số mô
 
 ### Ý tưởng 5 (mở rộng, rủi ro cao) — Hồi quy bán tham số online có reset theo changepoint
 - **Câu hỏi:** Quan hệ phi tuyến (vd. return–volume, đường cong "leverage effect" giữa return hôm qua và volatility hôm nay) có thay đổi theo regime không, và có thể học online được không?
-- **Mô hình:** online semiparametric regression via SMC (Menictas, Oates & Wand 2025 — xem tổng hợp của agent khác) đặt trong khung BONE: run length + prior reset/OU (RL-OUPR).
+- **Mô hình:** online semiparametric regression via SMC (Menictas, Oates & Wand 2025 — xem `wand_synthesis.md`) đặt trong khung BONE: run length + prior reset/OU (RL-OUPR).
 - **Baseline:** spline cố định ước lượng rolling; Ý tưởng 1.
 - **Metric:** log score; ổn định của đường cong ước lượng.
 - **Rủi ro:** phức tạp nhất; thời gian kỳ nghỉ ngắn. Chỉ nên làm nếu Ý tưởng 1 xong sớm.
@@ -212,7 +212,7 @@ Package/code đã xác minh tồn tại: `particles` (Python; bootstrap/guided/a
 - **Fearnhead & Liu (2007)** chưa đọc (server Lancaster từ chối kết nối) — nội dung tóm tắt dựa trên abstract và mô tả trong Knoblauch & Damoulas (2018).
 - **Nystrup et al. (2018)** chỉ đọc abstract.
 - **Quy tắc "độ lệch chuẩn log-likelihood ~1" cho PMMH** ở mục (b)2 là kiến thức chung trong tài liệu PMCMC, **chưa xác minh nguồn cụ thể trong phiên này** — cần tìm trích dẫn (vd. các bài về tuning pseudo-marginal) trước khi đưa vào báo cáo.
-- **Thông số thị trường VN/Úc** (biên độ ±7% HOSE, T+2, phí môi giới, thuế bán) ghi theo hiểu biết chung, **cần xác minh** với quy định hiện hành và từng thời kỳ của dữ liệu trước khi dùng trong backtest; agent phụ trách nhóm VN/Úc có thể đã thu thập chi tiết.
+- **Thông số thị trường VN/Úc** (biên độ ±7% HOSE, T+2, phí môi giới, thuế bán) ghi theo hiểu biết chung, **cần xác minh** với quy định hiện hành và từng thời kỳ của dữ liệu trước khi dùng trong backtest; chi tiết ở `vietnam_market.md` và `australia_market.md`.
 - **Thời lượng lộ trình học** giả định ~20–25 giờ/tuần; nếu ít hơn, cắt tuần 7–8 (MSSV, BONE) và giữ Ý tưởng 1.
 - Các ước lượng chi phí tính toán (giây/phút/giờ) là ước lượng thô theo độ phức tạp và số liệu trong paper (vd. SMC² 1,5–7 giờ bằng Python thuần trên CPU 2008, chưa vector hóa), không phải đo đạc.
 - Không có code triển khai trong lit review này; mọi "pseudo-code" trong notes là mô tả bằng lời.

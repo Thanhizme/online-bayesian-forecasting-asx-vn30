@@ -194,4 +194,4 @@
 6. Không có bán khống/T+0 cổ phiếu đến 11/2026; nếu thí điểm 2026–2028 diễn ra trong lúc làm dự án — **không** đưa vào backtest lịch sử.
 7. Mốc regime 2011–2012 và 2022 chủ yếu từ báo chí; cần paper/nguồn chính thức nếu đưa vào báo cáo.
 8. Đọc toàn văn hoặc các phần chính của 20 tài liệu (17 file paper + ghi chung); 2 paper đánh giá độ tin cậy thấp (Nguyen & Nguyen 2025; Vu et al. 2026 về phương pháp backtest). Các paper herding chủ chốt (Vo & Phan) và regime (Hoang & Luu) **chỉ đọc abstract** — xem `manual_download/vietnam.md`.
-9. Mọi lần thử chiến lược sau này phải ghi log (theo CLAUDE.md dự án); ý tưởng 3 đặc biệt dễ data-snooping.
+9. Mọi lần thử chiến lược sau này phải ghi log (theo quy tắc dự án); ý tưởng 3 đặc biệt dễ data-snooping.

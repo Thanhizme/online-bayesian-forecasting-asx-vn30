@@ -11,7 +11,9 @@ This is a curated public snapshot of the project. The full working repository, w
 its complete commit history, the annotated freeze tags (`pre-holdout-au-a`,
 `pre-holdout-vn-a`, `pre-holdout-vn-c`) and the internal review notes referred to in
 some documents (e.g. `lit-review/review/`), is kept private and can be shared on request
-for verification of the pre-registration timeline.
+for verification of the pre-registration timeline. For this snapshot the wording of some documents
+was edited (see "Use of AI tools" below) and the VN-C lock tests were set to a fixed clock; the private
+repository keeps the original logs and the code exactly as tagged.
 
 ## Status
 
@@ -25,8 +27,9 @@ for verification of the pre-registration timeline.
 | VN-B | `vietnam/method3_price_limit_sv/` | Stochastic volatility with price limits | Not started (needs stock-level data) |
 | VN-AC | `vietnam/method4_combined_a_c/` | Combining VN-A and VN-C | Dropped; folded into the VN-C holdout as a descriptive table |
 
-Holdouts are opened once, only on request, not before 2026-12-20. Order: VN-A step 1,
-then VN-C (`vnc_forecast`, `vnc_statistics`), then the remaining VN-A steps.
+Holdouts are opened once, only on request, not before 2026-12-20. As of 2026-12-21 the VN-A and VN-C
+holdouts have not been opened. Order: VN-A step 1, then VN-C (`vnc_forecast`, `vnc_statistics`), then the
+remaining VN-A steps.
 
 ## Layout
 
@@ -57,6 +60,13 @@ data/                 NOT committed (licences); see "Data" below
 Do not move or edit files under `raw/vietnam/`, `frozen_vn_a/`, `vn_c_dev/` or
 `raw/LSEG/E1VFVN30.HM.xlsx`: the holdout locks check their paths and hashes.
 
+## Use of AI tools
+
+I used AI coding assistants (Claude, Anthropic) under my direction to write and refactor code and documents.
+Every review round mentioned in the trial logs ("independent review", "reviewer") was a fresh, read-only AI
+session that re-derived the numbers with its own code. The research questions, the pre-registered designs,
+the decisions recorded in the trial logs and the conclusions are my own, and I take responsibility for them.
+
 ## Run
 
 ```
@@ -64,7 +74,7 @@ pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-Without the licensed data folder, about 500 tests run on synthetic data and 34 tests that check the
+Without the licensed data folder, 503 tests pass on synthetic data and 34 tests that check the
 real data files, their pinned hashes or the holdout locks are skipped (see `tests/conftest.py`).
 
 Each method's README lists its own commands. Backtests and paper trading only; no live trading.

@@ -107,7 +107,7 @@ Lý do dùng cùng khung cho hai thị trường: so sánh chéo thị trường
 - **Mức đọc khác nhau:** đọc full: Ang & Timmermann 2012, Shu–Yu–Mulvey 2024, Bulla 2011, Killick 2012 (phần chính). Đọc phần lớn/chọn lọc (phương pháp + kết quả + kết luận): Ardia 2018, 2019; Shu 2024b; Horvath 2021; Fox 2011; Guidolin–Timmermann (bản WP 2005); Moskowitz 2012; Daniel–Moskowitz (bản WP); Moreira–Muir; Welch–Goyal; Campbell–Thompson; Johannes–Korteweg–Polson. **Chỉ abstract:** Nystrup et al. 2020, Aydınhan et al. 2024, Cederburg et al. 2020. Các số liệu dẫn từ những bài này được ghi rõ nguồn thứ cấp trong note.
 - Số liệu Guidolin–Timmermann và Daniel–Moskowitz lấy từ **bản working paper**, có thể khác bản tạp chí.
 - Mọi so sánh "OOS" trong bảng là theo thiết kế của từng bài (thị trường, giai đoạn, phí khác nhau) — **không so sánh trực tiếp được** con số giữa các bài.
-- Nhận định về đặc thù VN (biên độ giá, T+2, phí/thuế, không short) là giả định làm việc cần đối chiếu với phần lit review thị trường của agent khác; tôi không đưa con số phí cụ thể cho VN/Úc.
+- Nhận định về đặc thù VN (biên độ giá, T+2, phí/thuế, không short) là giả định làm việc cần đối chiếu với phần lit review thị trường (`vietnam_market.md`, `australia_market.md`); tôi không đưa con số phí cụ thể cho VN/Úc.
 - Các ý tưởng đề tài là đề xuất của tôi dựa trên khoảng trống quan sát được trong các tài liệu đã đọc; "novelty" chỉ khẳng định trong phạm vi các tài liệu này, chưa phải tổng quan đầy đủ.
 - Package được nêu theo README/tài liệu đã xem; chưa cài đặt hay kiểm tra API (`jumpmodels`, `hmmlearn`, `MSGARCH`, `ruptures`, `arch`).
 - Thiếu: Hamilton 1989 (gốc), Nystrup thesis/2020 full text, Haas et al. 2004, sách López de Prado 2018 — xem `manual_download/regime_backtest.md`.

@@ -117,7 +117,7 @@ Lợi suất trễ, momentum 20/60/120 ngày, realized vol 5/22 ngày, khối l�
 4. **Tự tương quan**: giả định độc lập có điều kiện bị vi phạm nhẹ; xử lý bằng cách đưa lag vào covariate (predictive regression) — vẫn hợp lệ vì likelihood điều kiện tuần tự $p(y_t\mid y_{1:t-1},\theta)$ vẫn tích được.
 5. **Chuẩn hoá biến & knots**: tính min/max, quantile để đặt knot **chỉ trên dữ liệu warm-up**; covariate tương lai có thể vượt khỏi miền → dùng biến đổi bị chặn (rank theo cửa sổ quá khứ, $\tanh$ của z-score) để spline không phải ngoại suy.
 6. **Chẩn đoán regime miễn phí**: log predictive density $\log \hat p(y_{new}\mid y_{curr}) = \log\sum_m p_m\,p(y_{new}\mid\theta_m)$ có sẵn mỗi bước (tính trước khi cập nhật trọng số). Chuỗi này cho: (i) log-score/PIT để đánh giá calibration; (ii) CUSUM/BOCPD trên log-score để báo thay đổi regime; (iii) tần suất resample tăng đột ngột = mô hình đang "ngạc nhiên". Tổng các log predictive = log marginal likelihood online → Bayes factor/model averaging online giữa các đặc tả (tuyến tính vs spline, Gaussian vs t).
-7. **Chi phí giao dịch & trượt giá** không thuộc paper nhưng bắt buộc trong backtest (CLAUDE.md): tín hiệu từ posterior (vd. $P(r_{t+1}>c \mid \text{data})$ với ngưỡng $c$ > chi phí khứ hồi) giúp tránh giao dịch quá nhiều.
+7. **Chi phí giao dịch & trượt giá** không thuộc paper nhưng bắt buộc trong backtest (quy tắc dự án): tín hiệu từ posterior (vd. $P(r_{t+1}>c \mid \text{data})$ với ngưỡng $c$ > chi phí khứ hồi) giúp tránh giao dịch quá nhiều.
 
 ## 11. Kiến thức tiên quyết (theo nền của Thanh: vững ARIMA/GARCH, chưa học Bayes/MCMC/Kalman)
 1. Bayes cơ bản: prior/likelihood/posterior, conjugacy Normal–Inverse-Gamma, posterior predictive (BDA3 Ch. 1–3, 14).

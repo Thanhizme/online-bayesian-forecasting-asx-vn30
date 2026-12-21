@@ -2,7 +2,7 @@
 
 Hướng dẫn đọc code, bước 1–5.
 
-Tài liệu này giải thích code của chiến lược AU-A để bạn đọc hiểu. Đọc theo thứ tự các mục.
+Tài liệu này giải thích code của chiến lược AU-A. Đọc theo thứ tự các mục.
 
 ## 1. Chiến lược làm gì (nói bằng lời thường)
 
@@ -32,14 +32,14 @@ Mô hình không bao giờ nhận cả bảng dữ liệu. Ở mỗi ngày quy�
 | 1 | [australia/data.py](../data.py) | Đọc giá STW (DatAnalysis; Yahoo dự phòng), làm sạch, sửa cổ tức (xem mục 5) | pandas |
 | 1b | [australia/us_signal.py](../us_signal.py), [au_vix.py](../au_vix.py), [rates.py](../rates.py) | Tín hiệu S&P 500 qua đêm, A-VIX, lãi tiền mặt RBA (căn ngày) | — |
 | 1c | [australia/audit_data.py](../audit_data.py) | 29 kiểm tra dữ liệu (chạy lại sau mỗi lần cập nhật dữ liệu) | — |
-| 2 | [core/features.py](../../core/features.py) | Lợi suất, proxy variance, các biến HAR | HAR (bạn đã biết) |
+| 2 | [core/features.py](../../core/features.py) | Lợi suất, proxy variance, các biến HAR | HAR |
 | 3 | [core/models/base.py](../../core/models/base.py) | `InfoSet` (chống look-ahead) và các dạng dự báo phân phối | MIT 18.05 bài 06 (CLT) |
-| 4 | [core/models/baselines.py](../../core/models/baselines.py) | EWMA, HAR-OLS, GARCH-t | Bạn đã biết |
+| 4 | [core/models/baselines.py](../../core/models/baselines.py) | EWMA, HAR-OLS, GARCH-t | — |
 | 5 | [core/models/bayes_har.py](../../core/models/bayes_har.py) | **HAR Bayes có forgetting**: phần mới | MIT 18.05 bài 01–07 |
 | 5b | [core/models/calibration.py](../../core/models/calibration.py) | Hiệu chỉnh phương sai theo Σy²/Σproxy (lần thử 4) | — |
 | 6 | [core/walkforward.py](../../core/walkforward.py) | Vòng lặp ngày qua ngày | — |
 | 7 | [core/evaluate.py](../../core/evaluate.py) | Log score, QLIKE, coverage | Mục 6 bên dưới |
-| 8 | [core/backtest.py](../../core/backtest.py) | Volatility targeting có phí | Bạn đã biết |
+| 8 | [core/backtest.py](../../core/backtest.py) | Volatility targeting có phí | — |
 | 9 | [core/splits.py](../../core/splits.py), [trials.py](../../core/trials.py) | Chia giai đoạn, khóa holdout, nhật ký thử nghiệm | — |
 | 10 | [run.py](run.py) | Chạy tất cả | — |
 
@@ -260,9 +260,9 @@ Mô hình không bao giờ nhận cả bảng dữ liệu. Ở mỗi ngày quy�
 
 ## 7h. Phản biện độc lập trước khi mở holdout (2026-11-21)
 
-Một agent độc lập (không có bối cảnh hội thoại) đã rà code, dữ liệu và thiết kế thống kê. Agent chỉ dùng dữ liệu dev hoặc dữ liệu giả và không đụng tới holdout.
+Một lượt phản biện độc lập (chỉ đọc, xem mục "Use of AI tools" trong README chính) đã rà code, dữ liệu và thiết kế thống kê. Người phản biện chỉ dùng dữ liệu dev hoặc dữ liệu giả và không đụng tới holdout.
 - **Kết luận:** không có nhìn trước tương lai, không có công thức sai, không có lỗi dữ liệu làm hỏng kết quả.
-  - Agent dựng lại độc lập mọi biến trên dev: lệch tối đa 3,6·10⁻¹⁵.
+  - Người phản biện dựng lại độc lập mọi biến trên dev: lệch tối đa 3,6·10⁻¹⁵.
   - Tự cài lại kiểm định DM: trùng đến 5 chữ số.
   - Chạy thử toàn bộ quy trình holdout trên một "holdout giả" 2022–2023: chạy hết.
 - **Đã sửa:**
@@ -326,7 +326,7 @@ Holdout được chạy **đúng một lần** từ code đã đóng băng (tag 
 - **Hiệu chỉnh.** Điều tạo khác biệt kiểm chứng được là hiệu chỉnh độ lệch của proxy. Nhưng lợi thế này chỉ là so với chính các mô hình dùng proxy khi chưa hiệu chỉnh: BEST không tốt hơn GARCH-t một cách có ý nghĩa (C4).
 - **Độ mạnh.** Vì độ mạnh kiểm định thấp, mọi kết quả "không khác" chỉ có nghĩa là không tìm thấy bằng chứng.
 
-**Phản biện sau khi mở:** 4 vòng, mỗi vòng do một agent độc lập mới thực hiện, chỉ đọc và tự tính lại bằng code riêng.
+**Phản biện sau khi mở:** 4 vòng, mỗi vòng do một người phản biện độc lập mới thực hiện, chỉ đọc và tự tính lại bằng code riêng.
 - **Vòng 1:** tính lại DM, MCS và Sharpe, kết quả trùng khớp; không có lỗi code, không nhìn trước tương lai.
 - **Vòng 2:** soát từng con số trong tài liệu; tìm ra 1 số sai (dải tỉ trọng) và vài câu diễn giải quá rộng.
 - **Vòng 3:** bổ sung bảng forgetting đủ các họ mô hình, thu hẹp câu kết luận về dev và cập nhật các dòng lỗi thời.

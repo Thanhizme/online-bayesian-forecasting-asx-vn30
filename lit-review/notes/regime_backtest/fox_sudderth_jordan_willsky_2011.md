@@ -20,7 +20,7 @@
 Chuỗi Markov bậc 1 (thời lượng regime hình học); mức "dính" κ giống nhau giữa các trạng thái; phát xạ độc lập có điều kiện.
 
 ## Hạn chế cho tài chính
-- **MCMC batch (offline)**, tốn tính toán; nếu refit hằng ngày trong walk-forward thì rất chậm → cần SMC/particle filter hoặc refit định kỳ + filtering (liên quan phần Bayes online của agent khác).
+- **MCMC batch (offline)**, tốn tính toán; nếu refit hằng ngày trong walk-forward thì rất chậm → cần SMC/particle filter hoặc refit định kỳ + filtering (liên quan phần Bayes online, xem `topics/online_bayes_synthesis.md`).
 - Mixing kém trong không gian cao chiều; kết quả nhạy với prior (γ, α+κ, ρ, base measure).
 - Không phải ứng dụng tài chính — bằng chứng thực nghiệm tài chính phải tìm ở tài liệu khác (vd. các ứng dụng infinite HMM cho lợi suất; chưa xác minh trong review này).
 

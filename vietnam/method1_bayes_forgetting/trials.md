@@ -152,7 +152,7 @@ Quyết định 2015-01-05 → 2023-12-27, T = 2.245, NW lag 7. Bảng: `results
 | +US+cal | +0,0005 (0,34) | +0,0009 (0,35) | +0,0010 (0,52) |
 
 - Ở λ=0,995, lợi ích **giảm** 65% (cơ bản) và 76% (+US) sau hiệu chỉnh; mức giảm có ý nghĩa (+0,0044, p < 0,0001 và +0,0033, p = 0,0001). Không phải "biến mất".
-- **Không phải cùng mẫu hình với AU-A.** Ở Úc dev, họ cơ bản chỉ cùng dấu (agent báo p = 0,42), còn với tín hiệu Mỹ thì forgetting không giúp ngay cả khi chưa hiệu chỉnh (AU-A README 7i). AU holdout thì lẫn lộn: họ +US+IV chưa hiệu chỉnh có lợi ở λ=0,999 (+0,0045, p 0,004) rồi mất sau hiệu chỉnh, giống một phần; họ +US thì âm.
+- **Không phải cùng mẫu hình với AU-A.** Ở Úc dev, họ cơ bản chỉ cùng dấu (người phản biện báo p = 0,42), còn với tín hiệu Mỹ thì forgetting không giúp ngay cả khi chưa hiệu chỉnh (AU-A README 7i). AU holdout thì lẫn lộn: họ +US+IV chưa hiệu chỉnh có lợi ở λ=0,999 (+0,0045, p 0,004) rồi mất sau hiệu chỉnh, giống một phần; họ +US thì âm.
 
 **Độ vững.**
 - **VCI:** cùng kết luận ở C1–C5 (C1 −0,0006; C3 +0,032; C5 +0,057). VCI là thành phần của dữ liệu ghép nên không độc lập.
@@ -190,7 +190,7 @@ Kiểm tra lại trên dữ liệu ≤ 2023 và sửa trực tiếp ở trên:
 
 ## Phản biện vòng 1 (2026-11-25)
 
-Ba agent độc lập (dữ liệu và code; thống kê; phương pháp), chỉ đọc, dữ liệu ≤ 2023. Không thấy nhìn trước tương lai; C1–C6 được tính lại và khớp. Các số trong mục này tôi đã tự chạy lại, trừ chỗ ghi "agent báo".
+Ba người phản biện độc lập (dữ liệu và code; thống kê; phương pháp), chỉ đọc, dữ liệu ≤ 2023. Không thấy nhìn trước tương lai; C1–C6 được tính lại và khớp. Các số trong mục này tôi đã tự chạy lại, trừ chỗ ghi "người phản biện báo".
 
 **Nguyên nhân của kết quả sai ở lần chạy đầu** (giá cao/thấp trung vị thô, sửa từng ngày):
 
@@ -201,13 +201,13 @@ Ba agent độc lập (dữ liệu và code; thống kê; phương pháp), chỉ
 | chỉ 01/02/2021 | +0,0095 (0,0005) | −0,0134 |
 | cả hai | +0,0010 (0,55) | +0,0346 |
 
-Một ngày, 09/07/2019, gây ra C1 sai và đảo dấu C3. Agent báo: gần như toàn bộ tác động đi qua c (c rơi từ 1,42 xuống 0,64 vào 07/2019); C4 và C6 chưa được tách.
+Một ngày, 09/07/2019, gây ra C1 sai và đảo dấu C3. Người phản biện báo: gần như toàn bộ tác động đi qua c (c rơi từ 1,42 xuống 0,64 vào 07/2019); C4 và C6 chưa được tách.
 
 **Lỗi dữ liệu còn sót, CHƯA sửa** (sửa sẽ là sai lệch 2):
 - VCI có giá cao/thấp đọng từ ngày trước, lọt qua bộ lọc (25–27/12/2018 cùng 879,72/850,52; 01–02/11/2018 cùng giá thấp 874,06).
 - CafeF lệch một ngày, gây phân xử sai ngày 02/04/2015 (chọn 577,66, là giá ngày 03/04; VCI ghi 576,13).
-- Agent báo: DNSE bị cắt cụt ở nhiều ngày và VN-Index của DNSE cùng bị, nên phân xử không độc lập; cách dự phòng khi thiếu khoảng giá cho proxy quá thấp (bản ghép dev không dùng đến); bản chỉ VCI chứa 2 ngày HOSE ngừng giao dịch 23–24/01/2018.
-- Agent báo: sửa tất cả các lỗi tìm được thì kết luận C1–C5 không đổi.
+- Người phản biện báo: DNSE bị cắt cụt ở nhiều ngày và VN-Index của DNSE cùng bị, nên phân xử không độc lập; cách dự phòng khi thiếu khoảng giá cho proxy quá thấp (bản ghép dev không dùng đến); bản chỉ VCI chứa 2 ngày HOSE ngừng giao dịch 23–24/01/2018.
+- Người phản biện báo: sửa tất cả các lỗi tìm được thì kết luận C1–C5 không đổi.
 
 **Chưa giải quyết trước khi mở holdout** (tại thời điểm vòng 1; xem mục "Kế hoạch holdout" ngay dưới)**:** commit và tag code sau sửa (mọi bản ghi trong `trials.jsonl` đang trỏ 31f5383); chặn mở lần hai và ghi nhật ký trước khi in; ngày kết thúc và hash dữ liệu; quy tắc nếu LSEG đến; báo lỗi khi file độ vững thiếu hoặc cũ. Người làm đã biết kết quả holdout Úc 2024–2026 cùng giai đoạn, nên holdout VN không hoàn toàn mù.
 
@@ -281,10 +281,10 @@ Xác suất cả C3 và C5 cùng bác bỏ khoảng 0,32. Chỉ C3 có công su�
 
 ## Phản biện vòng 2 (2026-11-25)
 
-Hai agent AI (code và khóa; tài liệu). Lỗi nghiêm trọng: bản ghi mở có thể mất qua checkout, stash hoặc worktree; quy tắc LSEG nhận cả CafeF. Lỗi lớn: kiểm tra tái lập chạy quá muộn, GARCH chỉ tái lập đến khoảng 1e-4 khi đổi cấu hình BLAS, 43/63 đột biến code không bị test bắt, công suất không qua Holm, kỳ vọng viết lại, thiếu quy tắc dừng, và các phát biểu đã sửa ở trên. Phần thống kê mới tính lại đều khớp.
+Hai người phản biện độc lập (code và khóa; tài liệu). Lỗi nghiêm trọng: bản ghi mở có thể mất qua checkout, stash hoặc worktree; quy tắc LSEG nhận cả CafeF. Lỗi lớn: kiểm tra tái lập chạy quá muộn, GARCH chỉ tái lập đến khoảng 1e-4 khi đổi cấu hình BLAS, 43/63 đột biến code không bị test bắt, công suất không qua Holm, kỳ vọng viết lại, thiếu quy tắc dừng, và các phát biểu đã sửa ở trên. Phần thống kê mới tính lại đều khớp.
 
 ## Phản biện vòng 3 (2026-11-25)
 
-Một agent AI, chỉ xem phần sửa sau vòng 2: không có lỗi chặn. Đã sửa: hash của plan phụ thuộc kiểu xuống dòng; quy trình sửa sau sự cố viết sai thứ tự; phạm vi đóng băng ghi thiếu; plan sửa đổi có thể đổi cả dữ liệu; file backtest và chẩn đoán SMC chưa được sao lưu; p_holm của C3 trên CafeF ở lần chạy đầu bị đổi sai từ 0,009 thành 0,010 theo báo cáo vòng 2 mà không kiểm tra (0,0093).
+Một người phản biện độc lập, chỉ xem phần sửa sau vòng 2: không có lỗi chặn. Đã sửa: hash của plan phụ thuộc kiểu xuống dòng; quy trình sửa sau sự cố viết sai thứ tự; phạm vi đóng băng ghi thiếu; plan sửa đổi có thể đổi cả dữ liệu; file backtest và chẩn đoán SMC chưa được sao lưu; p_holm của C3 trên CafeF ở lần chạy đầu bị đổi sai từ 0,009 thành 0,010 theo báo cáo vòng 2 mà không kiểm tra (0,0093).
 
 Thử đột biến của người viết (44 đột biến): test bắt 38; 6 chỗ lọt và các chỗ lọt đáng kể ở vòng 3 đã có test bổ sung. Chạy lại 18 đột biến (gồm 6 chỗ đó): bắt cả 18.

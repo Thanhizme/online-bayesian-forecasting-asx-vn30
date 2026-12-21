@@ -2,7 +2,7 @@
 
 - **Trích dẫn:** Johannes, M., Korteweg, A. & Polson, N. (2014). Sequential learning, predictability, and optimal portfolio returns. *Journal of Finance*, 69(2), 611–644. DOI 10.1111/jofi.12121.
 - **Link:** bản WP trên trang Columbia Business School (PDF: `papers/regime_backtest/johannes_korteweg_polson_2014.pdf`)
-- **Mức đọc:** đọc tóm tắt và giới thiệu (kết quả chính); chưa đọc mô hình chi tiết và thuật toán particle filter. (Liên quan trực tiếp nhánh Bayes online/SMC do agent khác phụ trách — ghi ở đây vì là bằng chứng về **giá trị kinh tế OOS** đối lập với Welch & Goyal.)
+- **Mức đọc:** đọc tóm tắt và giới thiệu (kết quả chính); chưa đọc mô hình chi tiết và thuật toán particle filter. (Liên quan trực tiếp nhánh Bayes online/SMC (xem `topics/online_bayes_synthesis.md`) — ghi ở đây vì là bằng chứng về **giá trị kinh tế OOS** đối lập với Welch & Goyal.)
 
 ## Ý chính
 - Nhà đầu tư Bayes học **tuần tự** (particle filter) về tham số, biến trạng thái (stochastic volatility) và mô hình khi dữ liệu mới đến; danh mục tối ưu (CRRA) tính trên phân phối dự báo posterior → **tính đến estimation risk**.

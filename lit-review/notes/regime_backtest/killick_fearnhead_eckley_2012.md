@@ -25,7 +25,7 @@ Các đoạn độc lập, tham số i.i.d. giữa đoạn; quan sát i.i.d. tro
 
 ## Áp dụng VN/Úc
 - Dùng **mô tả/EDA**: xác định các giai đoạn cấu trúc của VN-Index (vd. thay đổi biên độ, sự kiện 2008, 2018, 2022) và ASX200 → xác định các "kỷ nguyên" để đánh giá độ bền theo subperiod.
-- Dùng làm **baseline offline** để so độ trễ phát hiện của phương pháp online (BOCPD — Adams & MacKay 2007, phần Bayes của agent khác): "oracle" segmentation ex post vs detection real-time.
+- Dùng làm **baseline offline** để so độ trễ phát hiện của phương pháp online (BOCPD — Adams & MacKay 2007, xem phần Bayes online): "oracle" segmentation ex post vs detection real-time.
 - Có thể chạy rolling PELT (chỉ dùng quá khứ) như một phương pháp regime đơn giản — nhưng cần định nghĩa tín hiệu (vd. variance của đoạn cuối so với median lịch sử).
 
 ## Kiến thức tiên quyết

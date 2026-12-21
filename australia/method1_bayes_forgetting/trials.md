@@ -42,7 +42,7 @@ Ghi chú: dòng thứ 2 trong `trials.jsonl` (2026-11-19) là lần chạy lại
 
 ### Bổ sung sau phản biện độc lập (2026-11-21, trước khi mở holdout)
 
-Một agent phản biện độc lập đã rà toàn bộ code và dữ liệu, kết luận "an toàn để mở sau vài sửa nhỏ". Đã sửa:
+Một lượt phản biện độc lập đã rà toàn bộ code và dữ liệu, kết luận "an toàn để mở sau vài sửa nhỏ". Đã sửa:
 - **F2:** `run.py` khi chạy holdout trước đây tự chọn lại quy tắc giao dịch trên dữ liệu holdout và in nhãn "pre-registered". Nay cố định **R3** khi chạy holdout; bảng in ra là R3.
 - **F3:** phân tích holdout dừng ngay nếu có log score NaN (mọi phép so sánh phải cùng T).
 - **F4, F5:** tín hiệu Mỹ và lãi tiền mặt trả NaN thay vì 0 khi dữ liệu cache kết thúc sớm; `clean()` chạy được với mẫu bị cắt ngắn. Đã kiểm tra: không thay đổi giá trị nào trên dữ liệu hiện tại.
@@ -54,7 +54,7 @@ Một agent phản biện độc lập đã rà toàn bộ code và dữ liệu,
 - **F9:** C1 và C2 so sánh hai mô hình lồng nhau ước lượng trên cửa sổ mở rộng, nên kiểm định DM có xu hướng **bảo thủ**; không bác bỏ lại càng không có nghĩa là bằng nhau.
 - **So sánh giao dịch:** mốc so sánh EWMA trong bảng giao dịch là **EWMA(0,94) không hiệu chỉnh** (mốc chuẩn của ngành); C5 dùng EWMA+cal cho log score.
 
-**Độ mạnh kiểm định ước tính** (agent tính từ hiệu ứng và phương sai trên dev, T = 731; lạc quan vì BEST là mô hình thắng trên dev):
+**Độ mạnh kiểm định ước tính** (người phản biện tính từ hiệu ứng và phương sai trên dev, T = 731; lạc quan vì BEST là mô hình thắng trên dev):
 
 | | C1 | C2 | C3 | C4 | C5 | C6 |
 |---|---|---|---|---|---|---|
@@ -134,7 +134,7 @@ Bảng "Trial 5" trong log của `run.py` là Sharpe trung bình của 5 mô hì
 
 R3 chỉ đứng thứ 3/4. Bảng này **chỉ mô tả**; quy tắc chính vẫn là R3 theo đăng ký, không chọn lại.
 
-**Phản biện vòng 1** (agent độc lập, chỉ đọc). Agent tự tính lại C1–C6, MCS (arch 8.0.0, lệch 0) và mọi Sharpe: tất cả trùng khớp. Agent không thấy nhìn trước tương lai và không thấy lỗi code. Các lưu ý về diễn giải (loại (a), đã đưa vào README mục 7i):
+**Phản biện vòng 1** (phản biện độc lập, chỉ đọc). Người phản biện tự tính lại C1–C6, MCS (arch 8.0.0, lệch 0) và mọi Sharpe: tất cả trùng khớp. Không thấy nhìn trước tương lai và không thấy lỗi code. Các lưu ý về diễn giải (loại (a), đã đưa vào README mục 7i):
 - **C5:** riêng quyết định ngày 03/04/2025 (lợi suất từ giá mở cửa 04/04 đến giá mở cửa 07/04 là −7,15%, cú sốc thuế quan) đóng góp khoảng 52% chênh lệch trung bình; cả tháng 04/2025 chiếm khoảng 72%.
   - Bỏ những ngày có d **dương** lớn nhất (có lợi nhất cho BEST): bỏ 1 ngày p = 0,072; bỏ 3 ngày 0,13; bỏ 10 ngày 0,40. Bỏ cả tháng 04/2025: 0,245 (T = 712).
   - Nếu bỏ theo |d| lớn nhất thì p lần lượt là 0,072, 0,082 và 0,134.
@@ -146,12 +146,12 @@ R3 chỉ đứng thứ 3/4. Bảng này **chỉ mô tả**; quy tắc chính v�
 - **C1** không bác bỏ khi độ mạnh chỉ khoảng 0,15, nên đọc là "không có bằng chứng", không phải "không có tác dụng".
 - **SMC:** ESS nhỏ nhất khoảng 22/4.000 (SMC-N) và 23/4.000 (SMC-t). Con số này tính trên **toàn bộ 3.368 bước cập nhật** từ đầu mẫu, không riêng holdout. ESS trung bình khoảng 0,75N. Khi ESS tụt thấp, bước resample–move được kích hoạt: 68 lần với λ=1, 182–186 lần với λ=0,995. Nguồn: `au_a_smc_diagnostics_holdout.csv`.
 
-**Phản biện vòng 2** (agent độc lập mới, chỉ đọc) soát lại mọi con số trong tài liệu: tất cả đúng, trừ dải tỉ trọng "0,48–0,77" (đã sửa thành 0,48 / 0,64 / 0,84 ở trên). Agent cũng xác nhận mua-giữ và chiến lược dùng cùng khoảng ngày, cùng chuỗi lãi tiền mặt và cùng phí, và không chiến lược nào thắng mua-giữ ở bất kỳ quy tắc hay mức phí nào. Các câu diễn giải quá rộng trong README 7i đã được sửa theo góp ý:
+**Phản biện vòng 2** (phản biện độc lập mới, chỉ đọc) soát lại mọi con số trong tài liệu: tất cả đúng, trừ dải tỉ trọng "0,48–0,77" (đã sửa thành 0,48 / 0,64 / 0,84 ở trên). Lượt này cũng xác nhận mua-giữ và chiến lược dùng cùng khoảng ngày, cùng chuỗi lãi tiền mặt và cùng phí, và không chiến lược nào thắng mua-giữ ở bất kỳ quy tắc hay mức phí nào. Các câu diễn giải quá rộng trong README 7i đã được sửa theo góp ý:
 - kết luận về forgetting chỉ áp dụng cho phép kiểm định λ=0,995;
 - cơ chế lỡ nhịp hồi là của một giai đoạn, không khái quát;
 - "SMC-N" thay cho "SMC";
 - định nghĩa phép cắt ngày đã nêu rõ.
-**Phản biện vòng 3** (agent độc lập mới) xác nhận mọi số liệu sửa ở vòng 2 và xác nhận mọi mục trong kế hoạch holdout và phần bổ sung (1–5) đều đã được báo cáo. Có 2 lỗi lớn và vài dòng lỗi thời, đã sửa:
+**Phản biện vòng 3** (phản biện độc lập mới) xác nhận mọi số liệu sửa ở vòng 2 và xác nhận mọi mục trong kế hoạch holdout và phần bổ sung (1–5) đều đã được báo cáo. Có 2 lỗi lớn và vài dòng lỗi thời, đã sửa:
 - bảng forgetting bên dưới trước đây chỉ có 2/6 họ mô hình;
 - câu về dev quá rộng: chỉ HAR cơ bản mới được lợi từ forgetting trước khi hiệu chỉnh;
 - các dòng lỗi thời trong README đã cập nhật.
@@ -171,4 +171,4 @@ R3 chỉ đứng thứ 3/4. Bảng này **chỉ mô tả**; quy tắc chính v�
 - Với họ +US+IV, forgetting có ích khi chưa hiệu chỉnh nhưng mất tác dụng sau hiệu chỉnh (+0,0011, p = 0,44). Điều này khớp với cơ chế "forgetting chỉ bù độ lệch của proxy" thấy trên dev (README 7e). Đây là quan sát mô tả, p chưa hiệu chỉnh.
 - Thêm cho đủ: SMC-t so với SMC-N ở λ=0,995 cho chênh lệch +0,0002 (p = 0,67). C6 chỉ kiểm định λ=1.
 
-**Phản biện vòng 4 (cuối cùng):** xác nhận đủ 18 ô của bảng forgetting, câu về dev, SMC-t so với SMC-N ở λ=0,995, và 3 trích dẫn. Chỉ còn 3 sửa nhỏ trong tài liệu, đã sửa: thống nhất con số "khoảng 56%" và 2 dòng lỗi thời trong README. Kết luận của agent: không còn vấn đề đáng kể. Qua 4 vòng không tìm thấy lỗi code nào; code và kết quả holdout giữ nguyên như lúc chạy.
+**Phản biện vòng 4 (cuối cùng):** xác nhận đủ 18 ô của bảng forgetting, câu về dev, SMC-t so với SMC-N ở λ=0,995, và 3 trích dẫn. Chỉ còn 3 sửa nhỏ trong tài liệu, đã sửa: thống nhất con số "khoảng 56%" và 2 dòng lỗi thời trong README. Kết luận của người phản biện: không còn vấn đề đáng kể. Qua 4 vòng không tìm thấy lỗi code nào; code và kết quả holdout giữ nguyên như lúc chạy.

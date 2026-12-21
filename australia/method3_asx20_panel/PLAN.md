@@ -76,7 +76,7 @@ SMC khớp lời giải đóng khi Σ, σ_i cố định; log-weight đúng (so 
 ## 6. Quy trình (như VN-C)
 
 1. Thanh chọn các điểm **[Thanh chọn]**; tải dữ liệu đến hết 2023 trước (phần 2024+ tải riêng, không mở).
-2. Phản biện kế hoạch (agent), sửa, khóa bằng mã băm.
+2. Phản biện kế hoạch (độc lập), sửa, khóa bằng mã băm.
 3. Viết code, test, mô phỏng; chạy dev một lần.
 4. Review, sửa, review lại.
 5. Khóa holdout (tag, freeze); mở holdout khi Thanh yêu cầu; forward test sau 02/2027.

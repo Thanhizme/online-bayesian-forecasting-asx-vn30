@@ -57,6 +57,28 @@ def _redirect_real_outputs(tmp_path_factory):
         mp.setattr(g, "FREEZE_MIRROR", d / "freeze.json")
         yield
 
+
+_CLOCK_START = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)  # before not_before, as when these tests were written
+
+
+@pytest.fixture(autouse=True)
+def _fixed_clock():
+    """The guard reads the wall clock (freeze time, record times and the default `today` of the not_before rule).
+    Every test runs on a fixed clock that starts before not_before and advances one second per reading, so the
+    results do not depend on the day the suite is run. Tests that need another clock still monkeypatch g.datetime."""
+    now = [_CLOCK_START]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            now[0] += timedelta(seconds=1)
+            return now[0].astimezone(tz) if tz else now[0].replace(tzinfo=None)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(g, "datetime", Clock)
+        yield
+
+
 OK_DAY = date(2027, 1, 5)
 PRE_DAY = date(2026, 12, 1)
 REFUSED_AMEND = "changed after the opening|holdout_plan.json differs"  # an amendment that is not accepted is refused by one of the two
@@ -157,7 +179,7 @@ def test_freeze_is_written_once_before_not_before(raw_repo):
 
 
 def test_freeze_refused_if_vn_a_already_begun(raw_repo):
-    put_vn_a(raw_repo, datetime.now(timezone.utc))
+    put_vn_a(raw_repo, g.datetime.now(timezone.utc))
     with pytest.raises(g.HoldoutLockError, match="VN-A has already begun"):
         g.write_freeze(today=PRE_DAY)
 
@@ -178,7 +200,7 @@ def test_freeze_refused_with_changed_code_data_or_libraries(raw_repo, monkeypatc
 
 
 def test_begin_needs_the_freeze(raw_repo):
-    put_vn_a(raw_repo, datetime.now(timezone.utc) + timedelta(days=1))
+    put_vn_a(raw_repo, g.datetime.now(timezone.utc) + timedelta(days=1))
     with pytest.raises(g.HoldoutLockError, match="freeze.json is missing"):
         g.begin("vnc_forecast", today=OK_DAY)
     assert g.records() == []
